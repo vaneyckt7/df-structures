@@ -19,6 +19,7 @@ Template for new versions:
 # Future
 
 ## Structures
+- ``ptr-string`` fields are read as strings in Lua instead of as a pointer to their first character
 
 # 53.16-r2
 

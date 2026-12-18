@@ -598,6 +598,9 @@ sub render_field_metadata_rec($$) {
                 push @field_defs, [ "${FLD}(SUBSTRUCT, $name)", type_idfun_reference($field), 0, $extra ];
             }
         }
+    } elsif ($meta eq 'pointer' && $subtype eq 'ptr-string') {
+        # a C string, so Lua reads it as a string and not as a pointer to its first char
+        push @field_defs, [ "${FLD}(PRIMITIVE, $name)", 'TID(char*)', 0, $extra ];
     } elsif ($meta eq 'pointer') {
         my @items = $field->findnodes('ld:item');
         my $count = 0;
