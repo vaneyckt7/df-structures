@@ -403,8 +403,10 @@ sub render_struct_field($) {
     $tag->setAttribute('ld:anon-name', $name) unless $field_name;
     with_anon {
         my ($prefix, $postfix) = get_struct_field_type($tag, -local => 1);
-        emit_comment $tag;
-        emit $prefix, ' ', $name, $postfix, ';', get_comment($tag);
+        # an inline type already has the comment above its definition
+        my $is_inline = $tag->getAttribute('ld:meta') eq 'compound';
+        emit_comment $tag unless $is_inline;
+        emit $prefix, ' ', $name, $postfix, ';', $is_inline ? '' : get_comment($tag);
     } "T_$name";
 }
 
